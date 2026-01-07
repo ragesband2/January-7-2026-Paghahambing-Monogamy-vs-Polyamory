@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paghahambing: Monogamy vs Polyamory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .comparison-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .relationship-type {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .relationship-type:hover {
+            transform: translateY(-5px);
+        }
+        
+        .relationship-header {
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .monogamy-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .polyamory-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .relationship-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        
+        .relationship-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 2s ease;
+        }
+        
+        .relationship-image:hover {
+            filter: hue-rotate(90deg) saturate(1.5);
+            box-shadow: 0 0 20px 5px rgba(255, 105, 180, 0.7);
+        }
+        
+        .relationship-content {
+            padding: 20px;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            background: #f8f9fa;
+            padding-left: 10px;
+        }
+        
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .feature-desc {
+            color: #7f8c8d;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover td {
+            background: #f8f9fa;
+        }
+        
+        .clickable {
+            color: #3498db;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        .conclusion {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .conclusion h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .conclusion p {
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+        }
+        
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: none;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(52, 152, 219, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .relationship-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Paghahambing ng Relasyon</h1>
+            <p class="subtitle">Monogamy (1 is to 1) vs Polyamory</p>
+        </header>
+        
+        <div class="comparison-container">
+            <div class="relationship-type">
+                <div class="relationship-header monogamy-header">
+                    <h2 class="relationship-title" onclick="speakText('Monogamy', 'male')">Monogamy</h2>
+                    <p>Isang Relasyon (1 is to 1)</p>
+                </div>
+                <img src="https://picsum.photos/seed/monogamy/500/250.jpg" alt="Monogamy" class="relationship-image">
+                <div class="relationship-content">
+                    <ul class="feature-list">
+                        <li class="feature-item" onclick="speakText('Sa monogamy, ang isang tao ay may isang kasosyo lamang sa isang panahon.', 'female')">
+                            <div class="feature-title">Eksklusibong Relasyon</div>
+                            <div class="feature-desc">Isang tao ay may isang kasosyo lamang</div>
+                        </li>
+                        <li class="feature-item" onclick="speakText('Kadalasan, ito ang tradisyonal na anyo ng relasyon sa karamihan ng kultura.', 'male')">
+                            <div class="feature-title">Tradisyonal na Anyo</div>
+                            <div class="feature-desc">Karaniwang uri ng relasyon sa lipunan</div>
+                        </li>
+                        <li class="feature-item" onclick="speakText('Nagbibigay ng matibay na foundation sa pagitan ng dalawang tao.', 'female')">
+                            <div class="feature-title">Malalim na Koneksyon</div>
+                            <div class="feature-desc">Pokus sa pagpapatibay ng relasyon</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="relationship-type">
+                <div class="relationship-header polyamory-header">
+                    <h2 class="relationship-title" onclick="speakText('Polyamory', 'female')">Polyamory</h2>
+                    <p>Maraming Relasyon (1 is to many)</p>
+                </div>
+                <img src="https://picsum.photos/seed/polyamory/500/250.jpg" alt="Polyamory" class="relationship-image">
+                <div class="relationship-content">
+                    <ul class="feature-list">
+                        <li class="feature-item" onclick="speakText('Sa polyamory, ang isang tao ay maaaring magkaroon ng maraming kasosyo nang sabay.', 'male')">
+                            <div class="feature-title">Maraming Relasyon</div>
+                            <div class="feature-desc">Maaaring magkaroon ng higit sa isang kasosyo</div>
+                        </li>
+                        <li class="feature-item" onclick="speakText('Nangangailangan ng malinaw na komunikasyon at pagkakaintindihan sa lahat ng kasosyo.', 'female')">
+                            <div class="feature-title">Komunikasyon at Pagkakaintindihan</div>
+                            <div class="feature-desc">Mahalaga ang transparency sa lahat ng relasyon</div>
+                        </li>
+                        <li class="feature-item" onclick="speakText('Binibigyan ng bawat kasosyo ng espasyo para sa sarili nilang paglago.', 'male')">
+                            <div class="feature-title">Paggalang sa Individualidad</div>
+                            <div class="feature-desc">Suporta sa personal na pag-unlad ng bawat isa</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspekto</th>
+                        <th>Monogamy (1 is to 1)</th>
+                        <th>Polyamory</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="clickable" onclick="speakText('Komunikasyon', 'female')">Komunikasyon</span></td>
+                        <td><span class="clickable" onclick="speakText('Sa monogamy, ang komunikasyon ay nakapokus sa pagitan ng dalawang tao lamang.', 'male')">Nakapokus sa dalawang tao</span></td>
+                        <td><span class="clickable" onclick="speakText('Sa polyamory, kailangan ng mas malawak at mas detalyadong komunikasyon sa lahat ng kasosyo.', 'female')">Kailangan sa lahat ng kasosyo</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speakText('Pagmamahal', 'male')">Pagmamahal</span></td>
+                        <td><span class="clickable" onclick="speakText('Sa monogamy, ang pagmamahal ay ibinibigay sa isang tao lamang.', 'female')">Nakapokus sa isang tao</span></td>
+                        <td><span class="clickable" onclick="speakText('Sa polyamory, ang pagmamahal ay maaring ibahagi sa maraming tao nang sabay.', 'male')">Maaring ibahagi sa marami</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speakText('Panahon', 'female')">Panahon</span></td>
+                        <td><span class="clickable" onclick="speakText('Sa monogamy, mas madaling i-manage ang oras para sa isang relasyon lamang.', 'male')">Mas madaling i-manage</span></td>
+                        <td><span class="clickable" onclick="speakText('Sa polyamory, kailangan ng maayos na pagplano para sa bawat relasyon.', 'female')">Kailangan ng maayos na pagplano</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speakText('Selos', 'male')">Selos</span></td>
+                        <td><span class="clickable" onclick="speakText('Sa monogamy, mas madaling kontrolin ang selos dahil sa eksklusibidad ng relasyon.', 'female')">Mas madaling kontrolin</span></td>
+                        <td><span class="clickable" onclick="speakText('Sa polyamory, kailangan ng matibay na trust para mapangibabawan ang selos.', 'male')">Kailangan ng matibay na trust</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable" onclick="speakText('Paglago', 'female')">Paglago</span></td>
+                        <td><span class="clickable" onclick="speakText('Sa monogamy, ang paglago ay nakapokus sa pag-unlad ng relasyon sa pagitan ng dalawa.', 'male')">Nakapokus sa pag-unlad ng dalawa</span></td>
+                        <td><span class="clickable" onclick="speakText('Sa polyamory, ang paglago ay personal at sa bawat relasyon.', 'female')">Personal at sa bawat relasyon</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="conclusion">
+            <h2 onclick="speakText('Konklusyon', 'male')">Konklusyon</h2>
+            <p onclick="speakText('Ang monogamy at polyamory ay parehong mga anyo ng relasyon na may sariling mga benepisyo at hamon.', 'female')">
+                Ang monogamy at polyamory ay parehong mga anyo ng relasyon na may sariling mga benepisyo at hamon.
+            </p>
+            <p onclick="speakText('Ang pinakamahalaga sa anumang uri ng relasyon ay ang paggalang, pagkakaintindihan, at malinaw na komunikasyon sa pagitan ng mga kasosyo.', 'male')">
+                Ang pinakamahalaga sa anumang uri ng relasyon ay ang paggalang, pagkakaintindihan, at malinaw na komunikasyon sa pagitan ng mga kasosyo.
+            </p>
+            <p onclick="speakText('Alin man sa dalawa ang piliin mo, ang mahalaga ay ito ay angkop sa iyong personal na pananaw at values sa buhay.', 'female')">
+                Alin man sa dalawa ang piliin mo, ang mahalaga ay ito ay angkop sa iyong personal na pananaw at values sa buhay.
+            </p>
+        </div>
+        
+        <footer>
+            <p>© 2023 Paghahambing ng Relasyon</p>
+        </footer>
+    </div>
+    
+    <div class="voice-indicator" id="voiceIndicator">
+        <span id="voiceText">Nagsasalita...</span>
+    </div>
+    
+    <script>
+        // Function to speak text using Web Speech API
+        function speakText(text, gender) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            // Create a new speech synthesis utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set language to Filipino
+            utterance.lang = 'tl-PH';
+            
+            // Set voice based on gender
+            const voices = window.speechSynthesis.getVoices();
+            
+            // Find a voice that matches the gender
+            let selectedVoice = null;
+            
+            if (gender === 'male') {
+                // Try to find a male voice
+                selectedVoice = voices.find(voice => 
+                    voice.name.includes('Male') || 
+                    voice.name.includes('male') ||
+                    voice.name.includes('David') ||
+                    voice.name.includes('Alex')
+                );
+            } else {
+                // Try to find a female voice
+                selectedVoice = voices.find(voice => 
+                    voice.name.includes('Female') || 
+                    voice.name.includes('female') ||
+                    voice.name.includes('Karen') ||
+                    voice.name.includes('Samantha')
+                );
+            }
+            
+            // If no specific voice found, use the default
+            if (selectedVoice) {
+                utterance.voice = selectedVoice;
+            }
+            
+            // Set speech rate and pitch
+            utterance.rate = 0.9;
+            utterance.pitch = gender === 'male' ? 0.8 : 1.0;
+            
+            // Show voice indicator
+            const voiceIndicator = document.getElementById('voiceIndicator');
+            const voiceText = document.getElementById('voiceText');
+            voiceIndicator.style.display = 'block';
+            voiceText.textContent = 'Nagsasalita...';
+            
+            // Handle speech events
+            utterance.onend = function() {
+                voiceIndicator.style.display = 'none';
+            };
+            
+            utterance.onerror = function() {
+                voiceIndicator.style.display = 'none';
+                console.error('Error occurred during speech synthesis.');
+            };
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Load voices when page loads
+        window.addEventListener('load', function() {
+            // Some browsers need this to load voices
+            window.speechSynthesis.getVoices();
+            
+            // If voices are not loaded, wait for them to load
+            if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                window.speechSynthesis.onvoiceschanged = function() {
+                    // Voices are loaded
+                };
+            }
+        });
+        
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            // Press 'M' to speak about monogamy
+            if (event.key === 'm' || event.key === 'M') {
+                speakText('Monogamy ay ang pagsasanay na mayroon lamang isang kasosyo sa isang panahon.', 'male');
+            }
+            // Press 'P' to speak about polyamory
+            else if (event.key === 'p' || event.key === 'P') {
+                speakText('Polyamory ay ang pagsasanay na mayroong maraming kasosyo nang sabay na may kung anuman sa kanila ay may kanya-kanyang kasunduan.', 'female');
+            }
+        });
+    </script>
+</body>
+</html>
